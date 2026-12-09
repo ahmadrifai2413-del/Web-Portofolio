@@ -13,8 +13,8 @@
   <meta property="og:description" content="Discover the projects, dev logs, and technical insights of Ahmad Rifai.">
   <meta property="og:type" content="website">
   <!-- Ganti URL gambar di bawah dengan screenshot website kamu untuk thumbnail -->
-  <meta property="og:image" content="https://placehold.co/1200x630/111317/d1bcff.png?text=Ahmad+Rifai">
-  <meta name="theme-color" content="#111317">
+  <meta property="og:image" content="ahmad_rifai_photo.jpg">
+  <meta name="theme-color" content="#101612">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="DesainLogo3.png">
@@ -34,24 +34,24 @@
       theme: {
         extend: {
           colors: {
-            primary: "#d1bcff",
-            background: "#111317",
-            "on-primary": "#3c0090",
-            "primary-fixed": "#e9ddff",
-            secondary: "#b9f1ff",
-            "secondary-fixed": "#a5eeff",
-            "secondary-container": "#00e0ff",
-            "on-surface": "#e2e2e8",
-            "on-surface-variant": "#ccc3da",
-            outline: "#958da3",
-            "outline-variant": "#4a4457",
-            surface: "#111317",
-            "surface-container-lowest": "#0c0e12",
-            "surface-container-low": "#1a1c20",
-            "surface-container": "#1e2024",
-            "surface-variant": "#333539",
-            tertiary: "#fface8",
-            "tertiary-fixed": "#ffd7f0",
+            primary: "#bed0ae",
+            background: "#101612",
+            "on-primary": "#17261b",
+            "primary-fixed": "#dbe6d1",
+            secondary: "#a9bdab",
+            "secondary-fixed": "#c1d3bd",
+            "secondary-container": "#9dbb98",
+            "on-surface": "#e8ebe3",
+            "on-surface-variant": "#b0bcb0",
+            outline: "#87998b",
+            "outline-variant": "#45534a",
+            surface: "#101612",
+            "surface-container-lowest": "#0c110e",
+            "surface-container-low": "#18201b",
+            "surface-container": "#202921",
+            "surface-variant": "#344238",
+            tertiary: "#d4c9ac",
+            "tertiary-fixed": "#e2d8be",
             error: "#ffb4ab"
           },
           spacing: {
@@ -398,8 +398,8 @@
     }
 
     body {
-      background: #111317;
-      color: #e2e2e8;
+      background: #101612;
+      color: #e8ebe3;
       overflow-x: hidden;
     }
 
@@ -728,7 +728,7 @@
 
     .preloader-name .char {
       display: inline-block;
-      background: linear-gradient(135deg, #ffffff 30%, #d1bcff 70%, #b9f1ff 100%);
+      background: linear-gradient(135deg, #ffffff 30%, #bed0ae 70%, #a9bdab 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       opacity: 0;
@@ -780,7 +780,7 @@
     .preloader-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(to right, #d1bcff, #b9f1ff);
+      background: linear-gradient(to right, #bed0ae, #a9bdab);
       border-radius: 9999px;
       box-shadow: 0 0 12px rgba(209, 188, 255, 0.8);
       animation: fillBar 1.4s cubic-bezier(0.4, 0, 0.2, 1) 2s forwards;
@@ -845,23 +845,12 @@
       mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     }
   </style>
+<link rel="stylesheet" href="/cinematic.css">
 </head>
 
 <body
-  class="min-h-screen bg-background text-on-surface font-body selection:bg-primary/30 selection:text-primary-fixed overflow-hidden">
-  <!-- Preloader - Cinematic Welcome -->
-  <div id="preloader">
-    <p class="preloader-greeting">✦ &nbsp; WELCOME TO MY PORTFOLIO &nbsp; ✦</p>
-    <div class="preloader-name" id="preloaderName" aria-label="Ahmad Rifai">
-      <!-- chars injected by JS -->
-    </div>
-    <p class="preloader-tagline">SOFTWARE ENGINEER &nbsp;·&nbsp; INFORMATICS STUDENT</p>
-    <div class="preloader-bar-wrap">
-      <div class="preloader-bar"></div>
-    </div>
-  </div>
-
-  <div class="mesh-bg"></div>
+  class="min-h-screen bg-background text-on-surface font-body selection:bg-primary/30 selection:text-primary-fixed">
+  <div class="mesh-bg" aria-hidden="true"></div>
   <div class="grain"></div>
 
   <header
@@ -899,56 +888,27 @@
   </header>
 
   <main class="max-w-container-max mx-auto px-gutter md:px-[80px]">
-    <section
-      class="spa-section active min-h-screen pt-[100px] pb-section-gap flex-col items-center justify-center text-center"
-      id="home">
-      <div class="w-full flex flex-col items-center relative z-10 animate-on-scroll is-visible">
-        <div
-          class="glass-panel px-8 py-4 rounded-full mb-8 inline-flex items-center gap-2 border border-white/10 animate-float">
-          <span class="material-symbols-outlined text-secondary"
-            style="font-variation-settings: 'FILL' 1;">terminal</span>
-          <span class="font-mono text-label-md text-secondary uppercase tracking-widest">Informatics Student &
-            Developer</span>
-        </div>
-        <h1 class="font-display text-display-mobile md:text-display-lg text-on-surface mb-6 max-w-4xl animate-float"
-          style="animation-delay: .2s;">
-          Engineering the future through <span
-            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary font-mono">code and
-            logic</span>.
-        </h1>
-        <p class="font-body text-body-lg text-on-surface-variant max-w-2xl mb-12 animate-float"
-          style="animation-delay: .4s;">
-          Developer specializing in building scalable web applications and efficient database architectures.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 animate-float" style="animation-delay: .6s;">
-          <a class="bg-primary text-on-primary font-label text-label-md px-8 py-4 rounded-full border-t border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-primary-fixed transition-all duration-300 inline-flex items-center justify-center gap-2"
-            href="#projects">
-            View Repositories
-            <span class="material-symbols-outlined text-on-primary text-sm">arrow_forward</span>
-          </a>
-        </div>
+    <section id="home" class="hero spa-section active">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="status-dot"></span> INFORMATICS STUDENT / DEVELOPER</div>
+    <h1>Ahmad<br><em>Rifai.</em></h1>
+    <p>Building web applications, exploring backend systems, and learning through real projects.</p>
+    <div class="hero-actions"><a class="solid-link" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="plain-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="hero-visual">
+    <div class="portrait-stage" id="portraitStage">
+      <img class="portrait" src="ahmad_rifai_photo.jpg" alt="Ahmad Rifai" fetchpriority="high">
+      <img class="doom-art" src="doom-mask.svg" alt="" aria-hidden="true">
+      <div class="portrait-scan" aria-hidden="true"></div>
+      <span class="frame-corner tl"></span><span class="frame-corner tr"></span><span class="frame-corner bl"></span><span class="frame-corner br"></span>
+      <div class="portrait-label"><span id="portraitState">01 / Portrait</span><span>AR</span></div>
+    </div>
+    <button type="button" id="doomToggle" class="doom-toggle" aria-pressed="false"><span class="toggle-track" aria-hidden="true"><i></i></span><span id="doomText">Reveal the alter ego</span><span aria-hidden="true">↗</span></button>
+  </div>
+  <a href="#about" class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+</section>
 
-        <div
-          class="mt-16 w-full max-w-2xl animate-float glass-panel rounded-xl p-6 text-left border border-white/10 overflow-hidden shadow-lg"
-          style="animation-delay: .8s;">
-          <div class="flex gap-2 mb-4 pb-4 border-b border-white/10">
-            <div class="w-3 h-3 rounded-full bg-error"></div>
-            <div class="w-3 h-3 rounded-full bg-tertiary"></div>
-            <div class="w-3 h-3 rounded-full bg-secondary"></div>
-          </div>
-          <pre class="font-mono text-sm md:text-base text-on-surface-variant overflow-x-auto"><code><span class="text-secondary">const</span> <span class="text-primary">developer</span> = {
-  <span class="text-secondary">name</span>: <span class="text-tertiary-fixed">'Ahmad Rifai'</span>,
-  <span class="text-secondary">role</span>: <span class="text-tertiary-fixed">'Informatics Student'</span>,
-  <span class="text-secondary">skills</span>: [<span class="text-tertiary-fixed">'React'</span>, <span class="text-tertiary-fixed">'Node.js'</span>, <span class="text-tertiary-fixed">'Python'</span>, <span class="text-tertiary-fixed">'SQL'</span>],
-  <span class="text-secondary">passion</span>: <span class="text-tertiary-fixed">'Building scalable architectures'</span>
-};
-
-<span class="text-primary">developer</span>.<span class="text-secondary">init</span>();</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="spa-section pt-[100px] pb-section-gap" id="about">
+    <section class="spa-section active pt-[100px] pb-section-gap" id="about">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-section-gap items-center">
         <!-- Left Text Column -->
         <div class="md:col-span-7 flex flex-col justify-center">
@@ -1014,7 +974,7 @@
           <div class="space-y-12">
             <div class="relative flex flex-col md:flex-row items-start md:justify-between w-full animate-on-scroll">
               <div
-                class="absolute left-[-29px] md:left-1/2 md:-translate-x-1/2 top-0 w-[10px] h-[10px] rounded-full bg-primary shadow-[0_0_10px_#d1bcff] transition-all duration-300 hover:scale-150 hover:shadow-[0_0_20px_#d1bcff]">
+                class="absolute left-[-29px] md:left-1/2 md:-translate-x-1/2 top-0 w-[10px] h-[10px] rounded-full bg-primary shadow-[0_0_10px_#bed0ae] transition-all duration-300 hover:scale-150 hover:shadow-[0_0_20px_#bed0ae]">
               </div>
               <div class="md:w-[45%] text-left md:text-right pr-0 md:pr-12 mb-4 md:mb-0">
                 <h3
@@ -1034,7 +994,7 @@
             <div
               class="relative flex flex-col md:flex-row items-start md:justify-between w-full md:flex-row-reverse animate-on-scroll">
               <div
-                class="absolute left-[-29px] md:left-1/2 md:-translate-x-1/2 top-0 w-[10px] h-[10px] rounded-full bg-secondary shadow-[0_0_10px_#b9f1ff] transition-all duration-300 hover:scale-150 hover:shadow-[0_0_20px_#b9f1ff]">
+                class="absolute left-[-29px] md:left-1/2 md:-translate-x-1/2 top-0 w-[10px] h-[10px] rounded-full bg-secondary shadow-[0_0_10px_#a9bdab] transition-all duration-300 hover:scale-150 hover:shadow-[0_0_20px_#a9bdab]">
               </div>
               <div class="md:w-[45%] text-left pl-0 md:pl-12 mb-4 md:mb-0">
                 <h3
@@ -1284,7 +1244,7 @@
           </div>
     </section>
 
-    <section class="spa-section pt-[100px] pb-section-gap" id="projects">
+    <section class="spa-section active pt-[100px] pb-section-gap" id="projects">
       <header class="mb-section-gap animate-on-scroll">
         <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-8">
           <div class="max-w-2xl">
@@ -1317,7 +1277,7 @@
         </div>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <details class="work-folder" open><summary><span>01 / Projects</span><span>↗</span></summary><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Project 1: Fathi Decoration -->
         <article class="project-card group animate-on-scroll" data-category="development" data-title="Fathi Decoration">
           <!-- Card Box -->
@@ -1329,10 +1289,7 @@
             <!-- Hover overlay with links -->
             <div
               class="absolute inset-0 bg-background/70 backdrop-blur-sm flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-400">
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-xs text-on-surface hover:bg-white/20 transition-all">
-                <span class="material-symbols-outlined text-[16px]">code</span> GitHub
-              </a>
+              
               <a href="https://www.fathidecoration.my.id/" target="_blank"
                 class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/20 border border-primary/30 font-label text-xs text-primary hover:bg-primary/30 transition-all">
                 <span class="material-symbols-outlined text-[16px]">open_in_new</span> Live
@@ -1362,17 +1319,7 @@
             <img src="webporto.png"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               alt="Web Portfolio">
-            <div
-              class="absolute inset-0 bg-background/70 backdrop-blur-sm flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-400">
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-xs text-on-surface hover:bg-white/20 transition-all">
-                <span class="material-symbols-outlined text-[16px]">code</span> GitHub
-              </a>
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/20 border border-primary/30 font-label text-xs text-primary hover:bg-primary/30 transition-all">
-                <span class="material-symbols-outlined text-[16px]">open_in_new</span> Live
-              </a>
-            </div>
+            
           </div>
           <div class="mt-4 px-1">
             <div class="flex items-start justify-between gap-2 mb-1">
@@ -1395,17 +1342,7 @@
             <img src="webguru.png"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               alt="Web Guru">
-            <div
-              class="absolute inset-0 bg-background/70 backdrop-blur-sm flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-400">
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-xs text-on-surface hover:bg-white/20 transition-all">
-                <span class="material-symbols-outlined text-[16px]">code</span> GitHub
-              </a>
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/20 border border-primary/30 font-label text-xs text-primary hover:bg-primary/30 transition-all">
-                <span class="material-symbols-outlined text-[16px]">open_in_new</span> Live
-              </a>
-            </div>
+            
           </div>
           <div class="mt-4 px-1">
             <div class="flex items-start justify-between gap-2 mb-1">
@@ -1420,40 +1357,8 @@
           </div>
         </article>
 
-        <!-- Project 3: Sertifikat Toefl -->
-        <article class="project-card group animate-on-scroll delay-200" data-category="development"
-          data-title="Serifikat Toefl">
-          <div
-            class="w-full aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-[#0d0d12] transition-all duration-500 group-hover:border-white/20 group-hover:-translate-y-1 group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
-            <img src="Serti.png"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              alt="Sertifikat Toefl">
-            <div
-              class="absolute inset-0 bg-background/70 backdrop-blur-sm flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-400">
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-xs text-on-surface hover:bg-white/20 transition-all">
-                <span class="material-symbols-outlined text-[16px]">code</span> GitHub
-              </a>
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/20 border border-primary/30 font-label text-xs text-primary hover:bg-primary/30 transition-all">
-                <span class="material-symbols-outlined text-[16px]">open_in_new</span> Live
-              </a>
-            </div>
-          </div>
-          <div class="mt-4 px-1">
-            <div class="flex items-start justify-between gap-2 mb-1">
-              <h3 class="font-headline text-base text-on-surface group-hover:text-primary transition-colors">Sertifikat
-                Toefl</h3>
-              <span class="font-label text-xs text-on-surface-variant shrink-0">2026</span>
-            </div>
-            <p class="font-body text-xs text-on-surface-variant leading-relaxed mb-1">Sertifikat Golden English
-              Proficiency Test (GE-EPT) yang setara dengan prediksi ITP TOEFL® dengan skor total 440. Penilaian ini
-              mencakup kompetensi dalam Listening Comprehension (37), Structure & Written Expressions (52), serta
-              Vocabulary & Reading Comprehension (43) sebagai bukti komitmen saya dalam meningkatkan kemampuan
-              komunikasi teknis dan pemahaman literatur berbahasa Inggris</p>
-            <span class="font-label text-xs text-on-surface-variant/60">&lt;Design /&gt;</span>
-          </div>
-        </article>
+        
+        
 
         <!-- CTA Box inside Grid -->
         <div
@@ -1469,174 +1374,18 @@
           </a>
         </div>
       </div>
-    </section>
-    <section class="spa-section pt-[100px] pb-section-gap" id="contact">
-      <div class="max-w-5xl mx-auto animate-on-scroll">
-        <header class="mb-16">
-          <div
-            class="flex items-center gap-2 text-secondary font-label text-label-md mb-4 uppercase tracking-widest font-bold">
-            <span class="material-symbols-outlined text-[18px]">magic_button</span> CONNECT WITH ME
-          </div>
-          <h2 class="font-display text-[2.5rem] md:text-[4rem] leading-[1.1] text-on-surface font-bold tracking-tight">
-            Let's start a project<br>together</h2>
-        </header>
-
-        <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
-          <!-- Form -->
-          <form action="https://formspree.io/f/xpqglqwd" method="POST" class="flex flex-col gap-6">
-            <div>
-              <label class="block font-label text-sm text-on-surface mb-2">Full Name</label>
-              <input type="text" name="name" required
-                class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors"
-                placeholder="John Doe">
-            </div>
-            <div>
-              <label class="block font-label text-sm text-on-surface mb-2">Email</label>
-              <input type="email" name="email" required
-                class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors"
-                placeholder="john@example.com">
-            </div>
-            <div>
-              <label class="block font-label text-sm text-on-surface mb-2">Message</label>
-              <textarea name="message" required rows="4"
-                class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors resize-none"
-                placeholder="Your message here..."></textarea>
-            </div>
-            <button type="submit"
-              class="self-start px-8 py-3 rounded-full border border-white/20 text-on-surface hover:text-primary hover:border-primary transition-colors font-label text-sm mt-2">Submit</button>
-          </form>
-
-          
-        <!-- Project 3: Sertifikat Toefl -->
-        <article class="project-card group animate-on-scroll delay-200" data-category="development"
-          data-title="Serifikat Toefl">
-          <div
-            class="w-full aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-[#0d0d12] transition-all duration-500 group-hover:border-white/20 group-hover:-translate-y-1 group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
-            <img src="Serti.png"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              alt="Sertifikat Toefl">
-            <div
-              class="absolute inset-0 bg-background/70 backdrop-blur-sm flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-400">
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-xs text-on-surface hover:bg-white/20 transition-all">
-                <span class="material-symbols-outlined text-[16px]">code</span> GitHub
-              </a>
-              <a href="#" target="_blank"
-                class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/20 border border-primary/30 font-label text-xs text-primary hover:bg-primary/30 transition-all">
-                <span class="material-symbols-outlined text-[16px]">open_in_new</span> Live
-              </a>
-            </div>
-          </div>
-          <div class="mt-4 px-1">
-            <div class="flex items-start justify-between gap-2 mb-1">
-              <h3 class="font-headline text-base text-on-surface group-hover:text-primary transition-colors">Sertifikat
-                Toefl</h3>
-              <span class="font-label text-xs text-on-surface-variant shrink-0">2026</span>
-            </div>
-            <p class="font-body text-xs text-on-surface-variant leading-relaxed mb-1">Sertifikat Golden English
-              Proficiency Test (GE-EPT) yang setara dengan prediksi ITP TOEFL® dengan skor total 440. Penilaian ini
-              mencakup kompetensi dalam Listening Comprehension (37), Structure & Written Expressions (52), serta
-              Vocabulary & Reading Comprehension (43) sebagai bukti komitmen saya dalam meningkatkan kemampuan
-              komunikasi teknis dan pemahaman literatur berbahasa Inggris</p>
-            <span class="font-label text-xs text-on-surface-variant/60">&lt;Design /&gt;</span>
-          </div>
-        </article>
-
-        <!-- CTA Box inside Grid -->
-        <div
-          class="project-card group animate-on-scroll delay-500 flex flex-col items-center justify-center p-8 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all text-center aspect-[4/3] cursor-default">
-          <span
-            class="material-symbols-outlined text-[48px] text-primary mb-4 opacity-80 group-hover:scale-110 group-hover:opacity-100 transition-all duration-500">rocket_launch</span>
-          <h3 class="font-headline text-xl lg:text-2xl text-on-surface mb-2">Punya ide proyek?</h3>
-          <p class="font-body text-sm text-on-surface-variant mb-6 leading-relaxed">Mari berkolaborasi dan wujudkan ide
-            brilian kamu menjadi nyata bersama saya.</p>
-          <a href="#contact"
-            class="px-6 py-3 rounded-full bg-primary text-background font-label text-sm hover:bg-secondary transition-colors inline-flex items-center gap-2">
-            Let's Talk <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="spa-section pt-[100px] pb-section-gap" id="contact">
-      <div class="max-w-5xl mx-auto animate-on-scroll">
-        <header class="mb-16">
-          <div
-            class="flex items-center gap-2 text-secondary font-label text-label-md mb-4 uppercase tracking-widest font-bold">
-            <span class="material-symbols-outlined text-[18px]">magic_button</span> CONNECT WITH ME
-          </div>
-          <h2 class="font-display text-[2.5rem] md:text-[4rem] leading-[1.1] text-on-surface font-bold tracking-tight">
-            Let's start a project<br>together</h2>
-        </header>
-
-        <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
-          <!-- Form -->
-          <form action="https://formspree.io/f/xpqglqwd" method="POST" class="flex flex-col gap-6">
-            <div>
-              <label class="block font-label text-sm text-on-surface mb-2">Full Name</label>
-              <input type="text" name="name" required
-                class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors"
-                placeholder="John Doe">
-            </div>
-            <div>
-              <label class="block font-label text-sm text-on-surface mb-2">Email</label>
-              <input type="email" name="email" required
-                class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors"
-                placeholder="john@example.com">
-            </div>
-            <div>
-              <label class="block font-label text-sm text-on-surface mb-2">Message</label>
-              <textarea name="message" required rows="4"
-                class="w-full bg-surface-container-lowest border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors resize-none"
-                placeholder="Your message here..."></textarea>
-            </div>
-            <button type="submit"
-              class="self-start px-8 py-3 rounded-full border border-white/20 text-on-surface hover:text-primary hover:border-primary transition-colors font-label text-sm mt-2">Submit</button>
-          </form>
-
-          <!-- Info Card -->
-          <div
-            class="glass-card rounded-[32px] p-8 md:p-10 flex flex-col items-start border border-white/5 bg-[#0f1115]">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-10">
-              <span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></span>
-              <span class="font-label text-xs text-on-surface-variant">Available for work</span>
-            </div>
-
-            <div class="w-24 h-24 rounded-full overflow-hidden border border-white/10 mb-8">
-              <img src="ahmad_rifai_photo.jpg" alt="Ahmad Rifai" class="w-full h-full object-cover">
-            </div>
-
-            <p class="font-body text-body-lg text-on-surface-variant mb-10 leading-relaxed">
-              My inbox is always open. Whether you have a project or just want to say Hi, I would love to hear from you.
-              Feel free to contact me and I'll get back to you.
-            </p>
-
-            <div class="flex gap-6 mt-auto">
-              <a href="https://linkedin.com/in/ahmadrifai"
-                class="text-on-surface-variant hover:text-primary transition-colors" aria-label="LinkedIn">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-              <a href="https://github.com/ahmadrifai2413-del"
-                class="text-on-surface-variant hover:text-primary transition-colors" aria-label="GitHub">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-              </a>
-              <a href="mailto:ahmadrifai2413@gmail.com"
-                class="text-on-surface-variant hover:text-primary transition-colors" aria-label="Email">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </details><details class="work-folder" open><summary><span>02 / Certificates</span><span>01 <span aria-hidden="true">↗</span></span></summary><div class="certificate-row"><img src="Serti.png" alt="English proficiency certificate" loading="lazy"><div><h3>Golden English Proficiency Test</h3><p>2026 · GE-EPT / TOEFL prediction · Score 440</p><a href="Sertifikat_toefl.pdf" target="_blank" rel="noopener">View certificate ↗</a></div></div></details></section>
+    <section id="contact" class="spa-section active contact-section">
+  <div class="contact-intro animate-on-scroll"><div class="eyebrow">03 / CONTACT</div><h2>Have something<br>in mind?</h2><p>Tell me about your project, an opportunity, or just say hello.</p><a class="contact-email" href="mailto:ahmadrifai2413@gmail.com">ahmadrifai2413@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-socials"><a href="https://github.com/ahmadrifai2413-del">GitHub ↗</a><a href="https://linkedin.com/in/ahmadrifai">LinkedIn ↗</a></div></div>
+  <form class="contact-form animate-on-scroll" action="https://formspree.io/f/xpqglqwd" method="POST">
+    <div class="eyebrow">SEND A MESSAGE</div>
+    <div class="contact-field"><label for="contactName">01 / Your name</label><input id="contactName" name="name" autocomplete="name" placeholder="Name" required></div>
+    <div class="contact-field"><label for="contactEmail">02 / Your email</label><input id="contactEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
+    <div class="contact-field"><label for="contactMessage">03 / What's on your mind?</label><textarea id="contactMessage" name="message" rows="4" placeholder="Tell me a little about it..." required></textarea></div>
+    <button class="solid-link" type="submit">Send message <span aria-hidden="true">↗</span></button><p id="contactStatus" role="status" aria-live="polite"></p>
+  </form>
+</section>
+    
   </main>
 
   <footer
@@ -1653,9 +1402,7 @@
     <div class="font-body text-body-md text-secondary mt-6 md:mt-0">Copyright 2026. Built with precision.</div>
   </footer>
 
-  <div class="peeking-bears" id="peekingBears">
-    <img src="bears.png" alt="We Bare Bears" class="w-full h-auto">
-  </div>
+  
 
   <script type="module" src="/script.js"></script>
 </body>
