@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Portofolio Cut";
+  src: url("./assets/portofolio-cut.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --night: #141714;
@@ -62,9 +69,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .opening { position:relative }
 .opening-sticky { position:relative; overflow:hidden; background:#1d201b; color:#f5f1e7 }
 .bound > div { position:sticky; top:0; overflow:hidden }
-.architecture,.architecture img { position:absolute; inset:0; width:100%; height:100% }
-.architecture { transform:scale(var(--zoom,1)); transform-origin:67% 49% }
-.architecture img { object-fit:cover }
+.opening-art,.opening-art img { position:absolute; inset:0; width:100%; height:100% }
+.opening-art { transform:scale(var(--zoom,1)); transform-origin:67% 49% }
+.opening-art img { object-fit:cover }
 .opening-sticky::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,#0f120ed9,transparent 25%),linear-gradient(90deg,#10120e40,transparent 75%) }
 .opening-identity,.opening-title,.opening-caption { position:absolute; z-index:1; left:7% }
 .opening-identity { top:25px; width:45px }
@@ -110,7 +117,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .portrait-column { align-self: center }
 .portrait { display: block; isolation: isolate; position: relative; width: 100%; aspect-ratio: 225 / 316; padding: 0; border: 0; background: transparent; cursor: crosshair; --radius: 0px; --x: 50%; --y: 42% }
 .portrait img { width: 100%; height: auto; position: absolute; left: 0; bottom: 0 }
-.portrait-base { filter: brightness(var(--portrait-light,1.12)); }
+
 .portrait .cutout { mask: url('./assets/portrait-mask.svg') 0 0 / 100% 100% no-repeat }
 .portrait-reveal { position:absolute; inset:0; pointer-events:none; mask-image:radial-gradient(circle at var(--x) var(--y),black max(0px,calc(var(--radius) - 14px)),transparent var(--radius)); }
 
@@ -147,7 +154,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .credential-sheets img { width:66%; height:83%; left:18%; object-fit:cover; object-position:top; }
 .bound { height:160vh; height:160svh }
 .bound > div { display:grid; place-items:center }
-.bound strong { font-size:clamp(3rem,12vw,13rem); letter-spacing:-.065em; text-transform:uppercase; line-height:.9; transform:scale(var(--bound-scale,1)); transform-origin: 43% 50%; }
+.bound strong, #archive-title {
+  font-family:"Portofolio Cut","Arial Narrow",sans-serif;
+  font-weight:700; text-transform:uppercase; letter-spacing:.008em; line-height:.95;
+}
+#archive-title { font-size:clamp(3.5rem,7.6vw,7.5rem) }
+.bound strong { font-size:clamp(4.7rem,min(22vw,45svh),24rem); transform:scale(var(--bound-scale,1)); transform-origin: 43% 50%; }
 .bound > div::after { content:""; position:absolute; inset:0; background:var(--paper); opacity:var(--bound-paper,0) }
 .paper { background-color:var(--paper); color:var(--ink); color-scheme:light }
 .archive { background-image:url('/topography.svg'); background-size:900px; padding:clamp(75px,8vw,135px) 0; min-height:78vh }
@@ -195,7 +207,7 @@ footer { border-top:1px solid #cad0d2; padding:24px 0 34px; display:flex; justif
   .opening-title { left:7%; top:49% }
   .opening-title h1 em { display:block; padding-left:.46em }
   .opening-title h1 { font-size:clamp(4.4rem,18vw,7rem); line-height:.9; margin-block:21px }
-  .architecture::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#11140f8c,transparent 90%) }
+  .opening-art::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#11140f8c,transparent 90%) }
   .opening-caption { inset-inline:6%; bottom:30px }
   .opening-caption span { font-size:.73rem; max-width:22ch }
   .scroll-link { gap:6px; font-size:.72rem }
@@ -231,7 +243,7 @@ footer { border-top:1px solid #cad0d2; padding:24px 0 34px; display:flex; justif
   *,*::before,*::after { animation-duration:0s!important; transition-duration:0s!important }
   .opening,.opening-sticky { height:100svh }
   .bound,.bound > div { height:45svh }
-  .architecture,.bound strong { transform:none }
+  .opening-art,.bound strong { transform:none }
   .introducing .intro-curtain { display:none }
   .bound > div::after { opacity:0 }
 
