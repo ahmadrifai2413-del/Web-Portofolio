@@ -1,29 +1,30 @@
 # Portfolio Ahmad Rifai
 
-Project portfolio pribadi dengan fitur:
+Portofolio pribadi Ahmad Rifai, mahasiswa Informatika di Depok. Dibangun dengan Vite 7, HTML, CSS, dan JavaScript.
 
-- Home
-- About Me
-- Projek
-- Content
-- Kontak
+## Pratinjau lokal
 
-## Cara buka di VS Code dengan npm
+Jalankan perintah berikut dari direktori proyek dengan Node.js yang mendukung Vite 7.
 
-1. Buka VS Code.
-2. Pilih `File > Open Folder`.
-3. Pilih folder `portfolio-ahmad-rifai-vscode`.
-4. Buka terminal VS Code dengan `Terminal > New Terminal`.
-5. Jalankan `npm install`.
-6. Jalankan `npm run dev`.
-7. Buka alamat yang muncul di terminal, biasanya `http://127.0.0.1:5173/`.
+```sh
+npm ci
+npm run dev
+```
 
-Kalau tidak mau pakai npm, file `index.html` tetap bisa dibuka langsung di browser.
+Buka alamat yang dicetak Vite, biasanya http://127.0.0.1:5173/. Untuk menguji hasil produksi, jalankan `npm run build` lalu `npm run preview`.
 
-VS Code juga akan merekomendasikan extension Live Server otomatis karena folder ini sudah punya konfigurasi `.vscode`.
+## Interaksi
 
-## Bagian yang perlu diganti
+- Gulir dari lanskap pembuka untuk memunculkan judul di belakang figur. Navigasi mengarah ke bagian halaman melalui URL fragment.
+- Gerakkan penunjuk di atas potret Ahmad untuk menyingkap bagian kostum Doctor Doom di bawah kursor. Klik, ketuk, Enter, atau Spasi mengunci atau mengembalikan potret. Escape mengembalikannya ke keadaan awal.
+- Folder proyek dan sertifikat menampilkan lembar pratinjau. Aktifkan folder untuk menahan pratinjau dan membuka tautan ke koleksinya.
+- Bagian kontak memakai Formspree. Pengujian lokal memakai respons tiruan agar tidak mengirim pesan sungguhan.
+- Preferensi pengurangan gerak meniadakan pembesaran saat menggulir dan membuat perubahan potret seketika.
 
-- Kontak di `index.html`: email, GitHub, LinkedIn, WhatsApp.
-- Data project di `script.js`: judul, deskripsi, dan tech stack.
-- Teks profil di `index.html`: sesuaikan dengan pengalaman asli.
+## Sumber dan pemeliharaan
+
+- `index.html` memuat profil, riwayat pendidikan dan pengalaman, proyek, sertifikat, dan formulir. CV dan sertifikat asli berada di `public/`. Tanggal penerbitan GE-EPT adalah 10 Juli 2025 dengan masa berlaku hingga 10 Juli 2026.
+- `styles.css` mengatur komposisi, topografi, lipatan folder, serta tata letak responsif. `script.js` menangani navigasi aktif, koleksi, pencahayaan dan mask potret, dan status formulir.
+- `assets/ahmad.webp` memakai foto asli Ahmad. `assets/doom-reveal.webp` adalah potongan gambar transparan yang diberikan pemilik melalui WixMP. Kedua lapisan menggunakan kanvas yang sama dan garis mata yang sejajar. Ganti lapisan Doom dengan WebP transparan pada kanvas 750 × 1333 piksel dengan posisi mata dan dagu yang sama.
+- `assets/overlook.webp` dan `assets/overlook-mobile.webp` berasal dari satu lanskap buatan ImageGen. Figur dalam lanskap adalah elemen adegan. Potret pribadi Ahmad digunakan di bagian About.
+- Pratinjau Fathi Decoration menggunakan tangkapan layar asli. Domain yang sebelumnya tercantum tidak dapat diakses saat verifikasi. Tautan situs langsung dapat dipulihkan setelah alamat barunya terkonfirmasi.
