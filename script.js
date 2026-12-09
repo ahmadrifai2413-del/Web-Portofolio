@@ -8,6 +8,89 @@ const collections = [...document.querySelectorAll('.collection')];
 const collectionLinks = [...document.querySelectorAll('.archive-nav a')];
 const clamp = value => Math.max(0, Math.min(1, value));
 
+const root = document.documentElement;
+const cloudPassage = document.querySelector('.cloud-passage');
+const cloudLayers = [...cloudPassage.querySelectorAll('.cloud')];
+const heroImage = opening.querySelector('picture img');
+const cloudReady = cloudLayers[0].decode();
+root.classList.add('has-passage');
+cloudReady.catch(() => {
+  root.classList.remove('has-passage');
+  opening.inert = false;
+  scheduleScroll();
+});
+
+function runIntroduction() {
+  if (!root.classList.contains('introducing')) return;
+  const curtain = document.querySelector('.intro-curtain');
+  if (window.scrollY > 0 || getComputedStyle(curtain).visibility === 'hidden') {
+    root.classList.remove('introducing');
+    return;
+  }
+  const events = new AbortController();
+  let settled = 0;
+  let finished = false;
+  const start = performance.now();
+  function removeCurtain() {
+    root.classList.remove('introducing', 'intro-ready');
+    events.abort();
+    clearTimeout(deadline);
+  }
+  function finish() {
+    if (finished || !root.classList.contains('introducing')) return;
+    if (getComputedStyle(curtain).visibility === 'hidden') { removeCurtain(); return; }
+    finished = true;
+    root.classList.add('intro-ready');
+    curtain.addEventListener('animationend', event => {
+      if (event.target === curtain) removeCurtain();
+    }, { signal: events.signal });
+  }
+  const deadline = setTimeout(finish, 1250);
+  for (const event of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll', 'pagehide']) {
+    window.addEventListener(event, removeCurtain, { once: true, passive: true, signal: events.signal });
+  }
+  const images = [heroImage.decode(), cloudReady];
+  Promise.allSettled(images.map(ready => ready.then(() => {
+    curtain.style.setProperty('--ready', ++settled / images.length);
+  }))).then(() => {
+    setTimeout(finish, Math.max(0, 280 - (performance.now() - start)));
+  });
+}
+runIntroduction();
+
+// Values are offsets from viewport center. All layers arrive from outside
+// the frame, overlap at the scene cut, then exit on different trajectories.
+const cloudPaths = [
+  { start: [-140, 112], cover: [-34, -35], end: [-158, -158], delay: .06, flip: 1 },
+  { start: [145, 115], cover: [29, -31], end: [148, -173], delay: .20, flip: -1 },
+  { start: [-8, 225], cover: [-6, -37], end: [28, -254], delay: .32, flip: 1 }
+];
+function smoothStep(value) {
+  const t = clamp(value);
+  return t * t * (3 - 2 * t);
+}
+function paintPassage(distance) {
+  const enabled = !reducedMotion.matches && root.classList.contains('has-passage');
+  const past = enabled && distance >= 1;
+  opening.classList.toggle('opening-past', past);
+  opening.inert = past;
+  const visible = enabled && distance > .06 && distance < 1.50;
+  cloudPassage.classList.toggle('in-view', visible);
+  if (!enabled) return;
+  if (!past) opening.style.setProperty('--zoom', 1 + clamp(distance) * .046);
+  if (!visible) return;
+  const travelWidth = Math.max(window.innerWidth, opening.offsetHeight * 1.38);
+  cloudPaths.forEach((path, index) => {
+    const approach = smoothStep((distance - path.delay) / (.98 - path.delay));
+    const departure = smoothStep((distance - 1.02) / (.42 + index * .03));
+    const interpolate = (start, cover, end) => start + (cover - start) * approach + (end - cover) * departure;
+    const x = interpolate(path.start[0] * travelWidth, path.cover[0] * window.innerWidth, path.end[0] * travelWidth) / 100;
+    const y = interpolate(path.start[1], path.cover[1], path.end[1]);
+    cloudLayers[index].style.transform =
+      'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'svh)) scaleX(' + path.flip + ')';
+  });
+}
+
 function selectCollection(id) {
   collections.forEach(panel => { panel.hidden = panel.id !== id; });
   collectionLinks.forEach(link => {
@@ -74,9 +157,12 @@ let currentSection;
 function paintScroll() {
   pendingFrame = 0;
   const height = window.innerHeight;
+  const distance = -opening.getBoundingClientRect().top / Math.max(1, opening.offsetHeight);
+  paintPassage(distance);
   const active = sections.filter(section => section.getBoundingClientRect().top <= height * activeMarker).at(-1) || sections[0];
   const lastPage = window.scrollY + height >= document.documentElement.scrollHeight - 2;
-  const id = lastPage ? sections.at(-1).id : active.id;
+  const showingOpening = root.classList.contains('has-passage') && !reducedMotion.matches && distance < 1;
+  const id = lastPage ? sections.at(-1).id : showingOpening ? 'home' : active.id;
   if (id !== currentSection) {
     currentSection = id;
     navLinks.forEach(link => {
@@ -88,14 +174,6 @@ function paintScroll() {
   navigation.classList.toggle('on-paper', paperTop < height * .30);
   if (reducedMotion.matches) return;
 
-  const heroRect = opening.getBoundingClientRect();
-  if (heroRect.bottom > 0) {
-    const progress = clamp(-heroRect.top / Math.max(1, heroRect.height - opening.firstElementChild.offsetHeight));
-    opening.style.setProperty('--zoom', 1 + progress * .18);
-    opening.style.setProperty('--title-alpha', clamp((progress - .12) / .48));
-    opening.style.setProperty('--title-rise', (1 - progress) * 20 + 'px');
-    opening.style.setProperty('--caption-alpha', clamp(1 - progress * 2.8));
-  }
   const bounds = bound.getBoundingClientRect();
   if (bounds.bottom > 0 && bounds.top < height) {
     const progress = clamp(-bounds.top / Math.max(1, bounds.height - bound.firstElementChild.offsetHeight));

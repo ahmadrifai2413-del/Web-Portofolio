@@ -15,16 +15,16 @@ Buka alamat yang dicetak Vite, biasanya http://127.0.0.1:5173/. Untuk menguji ha
 
 ## Interaksi
 
-- Gulir dari lanskap pembuka untuk memunculkan judul di belakang figur. Navigasi mengarah ke bagian halaman melalui URL fragment.
+- Pada kunjungan pertama, monogram AR mengantar pembaca ke galeri batu. Garis progres mengikuti dekode gambar pembuka dan awan. Gulir untuk melewati tiga lapisan awan dan masuk ke About. Navigasi mengarah ke bagian halaman melalui URL fragment.
 - Gerakkan penunjuk di atas potret Ahmad untuk menyingkap bagian kostum Doctor Doom di bawah kursor. Klik, ketuk, Enter, atau Spasi mengunci atau mengembalikan potret. Escape mengembalikannya ke keadaan awal.
 - Folder proyek dan sertifikat menampilkan lembar pratinjau. Aktifkan folder untuk menahan pratinjau dan membuka tautan ke koleksinya.
 - Bagian kontak memakai Formspree. Pengujian lokal memakai respons tiruan agar tidak mengirim pesan sungguhan.
-- Preferensi pengurangan gerak meniadakan pembesaran saat menggulir dan membuat perubahan potret seketika.
+- Preferensi pengurangan gerak melewati intro dan transisi awan dan membuat perubahan potret seketika.
 
 ## Sumber dan pemeliharaan
 
 - `index.html` memuat profil, riwayat pendidikan dan pengalaman, proyek, sertifikat, dan formulir. CV dan sertifikat asli berada di `public/`. Tanggal penerbitan GE-EPT adalah 10 Juli 2025 dengan masa berlaku hingga 10 Juli 2026.
 - `styles.css` mengatur komposisi, topografi, lipatan folder, serta tata letak responsif. `script.js` menangani navigasi aktif, koleksi, pencahayaan dan mask potret, dan status formulir.
 - `assets/ahmad.webp` memakai foto asli Ahmad. `assets/doom-reveal.webp` adalah potongan gambar transparan yang diberikan pemilik melalui WixMP. Kedua lapisan menggunakan kanvas yang sama dan garis mata yang sejajar. Ganti lapisan Doom dengan WebP transparan pada kanvas 750 × 1333 piksel dengan posisi mata dan dagu yang sama.
-- `assets/overlook.webp` dan `assets/overlook-mobile.webp` berasal dari satu lanskap buatan ImageGen. Figur dalam lanskap adalah elemen adegan. Potret pribadi Ahmad digunakan di bagian About.
+- `assets/stone-gallery.webp` dan `assets/stone-gallery-mobile.webp` berasal dari satu gambar arsitektur batu buatan ImageGen dengan komposisi potret khusus ponsel. Ketiga lapisan transisi memakai ulang satu aset transparan, `assets/cloud-bank.webp`. Potret pribadi Ahmad digunakan di bagian About.
 - Pratinjau Fathi Decoration menggunakan tangkapan layar asli. Domain yang sebelumnya tercantum tidak dapat diakses saat verifikasi. Tautan situs langsung dapat dipulihkan setelah alamat barunya terkonfirmasi.
