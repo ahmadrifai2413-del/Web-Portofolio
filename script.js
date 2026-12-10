@@ -292,3 +292,15 @@ form.addEventListener('submit', async event => {
     form.removeAttribute('aria-busy');
   }
 });
+
+// Load the isolated 3D scene only when the opening is actually visited.
+const lanyardHost = document.querySelector('.lanyard-scene');
+const lanyardLoader = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  lanyardLoader.disconnect();
+  import('./lanyard/index.js').then(({ mountLanyard }) => {
+    lanyardHost.hidden = false;
+    return mountLanyard(lanyardHost);
+  }).catch(() => { lanyardHost.hidden = true; });
+});
+lanyardLoader.observe(opening);

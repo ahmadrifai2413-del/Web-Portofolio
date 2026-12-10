@@ -1,0 +1,13 @@
+.lanyard-scene {
+  position:absolute; top:0; left:53%; width:46%; height:84%; z-index:2;
+  overflow:hidden; pointer-events:none; visibility:hidden;
+}
+.lanyard-scene.ready { visibility:inherit }
+.lanyard-scene canvas { display:block; width:100%; height:100%; pointer-events:none }
+.lanyard-grip {
+  position:absolute; left:0; top:0; margin:0; padding:0;
+  border:0; background:transparent; color:inherit; cursor:grab;
+  touch-action:none; pointer-events:auto; user-select:none; -webkit-user-select:none;
+}
+.lanyard-grip.held { cursor:grabbing }
+.lanyard-grip:focus-visible { outline:0; background:#e8edce26 }
