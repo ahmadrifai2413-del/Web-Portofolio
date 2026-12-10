@@ -29,37 +29,44 @@ function printFace(portrait, back) {
   const canvas = surface(768, 1090);
   const ctx = canvas.getContext('2d');
   const wash = ctx.createLinearGradient(0, 0, 768, 1090);
-  wash.addColorStop(0, '#3a4137');
-  wash.addColorStop(.55, '#222823');
-  wash.addColorStop(1, '#141815');
+  wash.addColorStop(0, '#262931');
+  wash.addColorStop(.55, '#121419');
+  wash.addColorStop(1, '#090a0d');
   ctx.fillStyle = wash;
   ctx.fillRect(0, 0, 768, 1090);
   const left = 65;
-  lettering(ctx, 'DIGITAL PORTFOLIO', left, 143, '500 27px Arial', '#e1e3d5', 3.1);
-  ctx.fillStyle = '#a7b09d';
+  lettering(ctx, 'DIGITAL PORTFOLIO', left, 143, '500 27px Arial', '#ffffff', 3.1);
+  ctx.fillStyle = '#83dfff';
   ctx.fillRect(left, 168, 638, 2);
   if (!back) {
     const light = ctx.createRadialGradient(505, 530, 5, 430, 500, 540);
-    light.addColorStop(0, '#5c6755');
-    light.addColorStop(1, '#242b25');
+    light.addColorStop(0, '#414b58');
+    light.addColorStop(1, '#15181e');
     ctx.fillStyle = light;
     ctx.fillRect(0, 190, 768, 725);
     ctx.drawImage(portrait, 0, 345, 941, 1130, 42, 236, 696, 836);
     const shade = ctx.createLinearGradient(0, 580, 0, 990);
-    shade.addColorStop(0, 'rgba(20,25,21,0)');
-    shade.addColorStop(.60, 'rgba(20,25,21,.86)');
-    shade.addColorStop(1, '#141915');
+    shade.addColorStop(0, 'rgba(11,13,16,0)');
+    shade.addColorStop(.60, 'rgba(11,13,16,.86)');
+    shade.addColorStop(1, '#0b0d10');
     ctx.fillStyle = shade;
     ctx.fillRect(0, 580, 768, 510);
-    lettering(ctx, 'Ahmad Rifai', left - 4, 853, '97px Georgia', '#f6f2e6', -4);
+    lettering(ctx, 'Ahmad Rifai', left - 4, 853, '97px Georgia', '#ffffff', -4);
   } else {
-    lettering(ctx, 'AR', left - 8, 677, 'italic 270px Georgia', '#b3bba8', -19);
-    lettering(ctx, 'Ahmad Rifai', left, 846, '78px Georgia', '#f6f2e6', -2);
+    lettering(ctx, 'AR', left - 8, 677, 'italic 270px Georgia', '#c6d8e5', -19);
+    lettering(ctx, 'Ahmad Rifai', left, 846, '78px Georgia', '#ffffff', -2);
   }
-  ctx.fillStyle = '#858e7e';
+  ctx.fillStyle = '#83dfff';
   ctx.fillRect(left, 891, 638, 2);
-  lettering(ctx, 'Web Developer', left, 958, '42px Arial', '#f2f0e6');
-  lettering(ctx, 'Informatics Student', left, 1010, '31px Arial', '#c4c9bc');
+  lettering(ctx, 'Web Developer', left, 958, '42px Arial', '#ffffff');
+  lettering(ctx, 'Informatics Student', left, 1010, '31px Arial', '#e0e7ef');
+  ctx.strokeStyle = '#86ddff';
+  ctx.lineWidth = 4;
+  ctx.shadowColor = '#279ef6';
+  ctx.shadowBlur = 9;
+  ctx.beginPath();
+  ctx.roundRect(12, 12, 744, 1066, 34);
+  ctx.stroke();
   return canvas;
 }
 
@@ -119,23 +126,25 @@ function softboxes() {
 
 function ribbonTexture() {
   const c = surface(96, 384), ctx = c.getContext('2d');
-  ctx.fillStyle = '#424a3d';
+  ctx.fillStyle = '#111319';
   ctx.fillRect(0, 0, c.width, c.height);
   for (let y = 0; y < c.height; y += 4) {
     for (let x = -4; x < c.width; x += 6) {
-      ctx.fillStyle = (x + y) % 3 ? '#626b58' : '#333b31';
+      ctx.fillStyle = (x + y) % 3 ? '#363941' : '#1b1d23';
       ctx.fillRect(x + (y % 8 ? 3 : 0), y, 4, 1.5);
     }
   }
-  for (const x of [5, 88]) {
-    ctx.fillStyle = '#89917e';
+  for (const x of [3, 88]) {
+    ctx.fillStyle = '#38baff';
+    ctx.fillRect(x, 0, 5, c.height);
+    ctx.fillStyle = '#c6f9ff';
     for (let y = 0; y < c.height; y += 12) ctx.fillRect(x, y, 1.8, 6);
   }
   ctx.translate(48, 192);
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#c4c8b9';
-  ctx.font = '500 19px Arial';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 21px Arial';
   ctx.fillText('A H M A D   R I F A I', 0, 7);
   const tex = ink(c);
   tex.wrapT = RepeatWrapping;
@@ -168,7 +177,7 @@ function makeRibbon(rig) {
   geometry.setIndex(indices);
   geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2));
   const map = ribbonTexture();
-  const mesh = new Mesh(geometry, new MeshPhongMaterial({ map, side: DoubleSide, specular: 0x262d23, shininess: 13 }));
+  const mesh = new Mesh(geometry, new MeshPhongMaterial({ map, side: DoubleSide, specular: 0x30343e, shininess: 13 }));
   mesh.frustumCulled = false;
   const curve = new CatmullRomCurve3(rig.rope);
   const pos = new Vector3(), tangent = new Vector3(), side = new Vector3();
@@ -211,9 +220,9 @@ export async function makeModel(rig) {
   const badge = new Group();
   scene.add(badge);
   const env = softboxes();
-  const nickel = new MeshPhongMaterial({ color: 0xb7bbb3, specular: 0xffffff, shininess: 100,
+  const nickel = new MeshPhongMaterial({ color: 0xc3c7cf, specular: 0xffffff, shininess: 100,
     envMap: env, combine: MixOperation, reflectivity: .74 });
-  const edge = new MeshPhongMaterial({ color: 0x343b34, specular: 0x959c8e, shininess: 65,
+  const edge = new MeshPhongMaterial({ color: 0x263540, specular: 0xa3c8dc, shininess: 65,
     envMap: env, combine: MixOperation, reflectivity: .22 });
   const body = new Mesh(cardShape(1, cardHeight, .047), edge);
   body.position.y = -hardware - cardHeight/2;
@@ -243,7 +252,7 @@ export async function makeModel(rig) {
     const geo = cardShape(w,h,.001);
     const positions = geo.attributes.position, uv = geo.attributes.uv;
     for (let i=0;i<positions.count;i++) uv.setXY(i,positions.getX(i)/w+.5,positions.getY(i)/h+.5);
-    const face = new Mesh(geo, new MeshPhongMaterial({ map:ink(canvas), specular:0x4b4e46, shininess:52 }));
+    const face = new Mesh(geo, new MeshPhongMaterial({ map:ink(canvas), specular:0x474c56, shininess:52 }));
     face.position.set(0,body.position.y,reverse ? -.033 : .033);
     if (reverse) face.rotation.y = Math.PI;
     badge.add(face);
@@ -263,10 +272,10 @@ export async function makeModel(rig) {
 
   const ribbon = makeRibbon(rig);
   scene.add(ribbon.mesh);
-  scene.add(new AmbientLight(0xf4f0e5,1.27));
-  const key = new DirectionalLight(0xfffaf0,2.05);
+  scene.add(new AmbientLight(0xf7f7fa,1.27));
+  const key = new DirectionalLight(0xffffff,2.05);
   key.position.set(3,4,5);
-  const fill = new DirectionalLight(0xb9c8b6,.95);
+  const fill = new DirectionalLight(0xc5d8ef,.95);
   fill.position.set(-3,1,-2);
   scene.add(key,fill);
   const basis = new Matrix4();

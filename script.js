@@ -1,4 +1,20 @@
+import { mountParticleField } from './hero-field.js';
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const stack = document.querySelector('.tech-stack');
+for (const list of stack.querySelectorAll('.tech-lane ul')) {
+  const repeat = list.cloneNode(true);
+  repeat.setAttribute('aria-hidden', 'true');
+  list.after(repeat);
+}
+stack.classList.add('is-ready');
+const stackToggle = stack.querySelector('.tech-toggle');
+stackToggle.hidden = false;
+stackToggle.addEventListener('click', () => {
+  const paused = stack.classList.toggle('is-paused');
+  stackToggle.textContent = paused ? 'Play animation' : 'Pause animation';
+});
+new IntersectionObserver(([entry]) => stack.classList.toggle('in-view', entry.isIntersecting)).observe(stack);
 const navigation = document.querySelector('.navigation');
 const navLinks = [...navigation.querySelectorAll('a')];
 const opening = document.querySelector('.opening');
@@ -11,7 +27,9 @@ const clamp = value => Math.max(0, Math.min(1, value));
 const root = document.documentElement;
 const cloudPassage = document.querySelector('.cloud-passage');
 const cloudLayers = [...cloudPassage.querySelectorAll('.cloud')];
-const heroImage = opening.querySelector('picture img');
+mountParticleField(opening, opening.querySelector('.opening-art'), reducedMotion);
+const aboutField = document.querySelector('.about-field');
+mountParticleField(aboutField.parentElement, aboutField, reducedMotion, true);
 const cloudReady = cloudLayers[0].decode();
 root.classList.add('has-passage');
 cloudReady.catch(() => {
@@ -49,7 +67,7 @@ function runIntroduction() {
   for (const event of ['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll', 'pagehide']) {
     window.addEventListener(event, removeCurtain, { once: true, passive: true, signal: events.signal });
   }
-  const images = [heroImage.decode(), cloudReady];
+  const images = [cloudReady];
   Promise.allSettled(images.map(ready => ready.then(() => {
     curtain.style.setProperty('--ready', ++settled / images.length);
   }))).then(() => {

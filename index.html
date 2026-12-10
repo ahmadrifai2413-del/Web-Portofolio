@@ -7,8 +7,6 @@
   <meta name="description" content="Ahmad Rifai, Informatics student and web developer in Depok, Indonesia. Explore his web projects, education, and credentials.">
   <title>Ahmad Rifai — Web Developer</title>
   <link rel="icon" href="./DesainLogo3.png">
-  <link rel="preload" as="image" href="./assets/graphite-twill.webp" media="(min-width: 701px)">
-  <link rel="preload" as="image" href="./assets/graphite-twill-mobile.webp" media="(max-width: 700px)">
   <script>
     try {
       const visit = performance.getEntriesByType('navigation')[0];
@@ -45,10 +43,7 @@
   <main>
     <section class="opening" id="home" aria-label="Portofolio Ahmad Rifai">
       <div class="opening-sticky">
-        <picture class="opening-art">
-          <source media="(max-width: 700px)" srcset="./assets/graphite-twill-mobile.webp">
-          <img src="./assets/graphite-twill.webp" width="1672" height="941" fetchpriority="high" alt="">
-        </picture>
+        <canvas class="opening-art" aria-hidden="true"></canvas>
         <div class="lanyard-scene" hidden>
           <canvas aria-hidden="true"></canvas>
           <button type="button" class="lanyard-grip" aria-label="Swing Ahmad Rifai’s identity card" aria-describedby="lanyard-help"></button>
@@ -74,6 +69,7 @@
       <img class="cloud cloud-near" src="./assets/cloud-bank.webp" width="1248" height="832" alt="" decoding="async">
     </div>
     <div class="night">
+      <canvas class="about-field" aria-hidden="true"></canvas>
       <section class="about wrap" id="about" aria-labelledby="about-title">
         <div class="about-arrival">
           <div class="about-intro">
@@ -102,52 +98,107 @@
             <li><p class="date">2024 — Present</p><h4>Web development</h4><p>Personal and campus projects using PHP, CodeIgniter, JavaScript, and SQL.</p></li>
           </ol></div>
         </div>
+        <section class="tech-stack" aria-labelledby="tech-title">
+          <header><h3 id="tech-title">Tech stack</h3><button class="tech-toggle" type="button" hidden>Pause animation</button></header>
+          <div class="tech-lane">
+            <ul aria-label="Programming languages">
+              <li><img src="./assets/tech/python.svg" alt="" width="36" height="36">Python</li>
+              <li><img src="./assets/tech/java.svg" alt="" width="36" height="36">Java</li>
+              <li><img src="./assets/tech/javascript.svg" alt="" width="36" height="36">JavaScript</li>
+              <li><img src="./assets/tech/typescript.svg" alt="" width="36" height="36">TypeScript</li>
+              <li><img src="./assets/tech/php.svg" alt="" width="36" height="36">PHP</li>
+            </ul>
+          </div>
+          <div class="tech-lane">
+            <ul aria-label="Databases and frameworks">
+              <li><img src="./assets/tech/postgresql.svg" alt="" width="36" height="36">PostgreSQL</li>
+              <li><img src="./assets/tech/mysql.svg" alt="" width="36" height="36">MySQL</li>
+              <li><img src="./assets/tech/react.svg" alt="" width="36" height="36">React</li>
+              <li><img src="./assets/tech/fastapi.svg" alt="" width="36" height="36">FastAPI</li>
+              <li><img src="./assets/tech/codeigniter.svg" alt="" width="36" height="36">CodeIgniter</li>
+            </ul>
+          </div>
+        </section>
         <div class="folders" id="folders" aria-label="Project and certificate folders">
-          <a class="folder" href="#projects" aria-label="Open projects, three works">
+          <a class="folder" href="#projects" aria-label="Open projects, seven works">
             <span class="folder-back"></span>
             <span class="sheets" aria-hidden="true"><img src="./assets/web-portfolio.webp" alt="" loading="lazy"><img src="./assets/web-guru.webp" alt="" loading="lazy"><img src="./assets/fathi-decoration.webp" alt="" loading="lazy"></span>
-            <span class="folder-front"><span><b>3</b>Projects</span><i aria-hidden="true">↗</i></span>
+            <span class="folder-front"><span><b>7</b>Projects</span><i aria-hidden="true">↗</i></span>
           </a>
-          <a class="folder" href="#certificates" aria-label="Open certificates, one credential">
+          <a class="folder" href="#certificates" aria-label="Open certificates, two credentials">
             <span class="folder-back"></span>
-            <span class="sheets credential-sheets" aria-hidden="true"><img src="./assets/english-certificate.webp" alt="" loading="lazy"></span>
-            <span class="folder-front"><span><b>1</b>Certificate</span><i aria-hidden="true">↗</i></span>
+            <span class="sheets credential-sheets" aria-hidden="true"><img src="./assets/hp-life-ai.webp" alt="" loading="lazy"><img src="./assets/english-certificate.webp" alt="" loading="lazy"></span>
+            <span class="folder-front"><span><b>2</b>Certificates</span><i aria-hidden="true">↗</i></span>
           </a>
         </div>
       </section>
       <div class="bound" aria-hidden="true"><div><strong>Portofolio</strong></div></div>
     </div>
 
-    <section class="archive paper" id="portfolio" aria-labelledby="archive-title">
-      <div class="wrap">
-        <h2 class="section-title" id="archive-title">Portofolio</h2>
-        <nav class="archive-nav" aria-label="Collections"><a href="#projects">Projects <small>03</small></a><a href="#certificates">Certificates <small>01</small></a></nav>
-        <div class="collection" id="projects">
-          <h3 class="sr">Projects</h3>
-          <div class="project-grid">
-            <article><a class="project-image" href="./fathidecor.png" target="_blank" rel="noopener"><img src="./assets/fathi-decoration.webp" alt="Open the full Fathi Decoration website preview" loading="lazy" width="900" height="400"></a><div class="work-meta">Design &amp; development <span>2026</span></div><h4>Fathi Decoration</h4><p>A website for exploring event backdrops, decoration services, and rental options.</p><a class="text-link" href="./fathidecor.png" target="_blank" rel="noopener">Open project preview ↗</a></article>
-            <article><img class="project-image" src="./assets/web-guru.webp" alt="Web Guru school administration interface" loading="lazy" width="900" height="400"><div class="work-meta">Web development <span>2026</span></div><h4>Web Guru</h4><p>A school information system with separate workspaces for teachers and students. Currently in development.</p></article>
-            <article><img class="project-image" src="./assets/web-portfolio.webp" alt="Earlier version of the personal website" loading="lazy" width="900" height="400"><div class="work-meta">Design &amp; development <span>2026</span></div><h4>Portofolio pribadi</h4><p>A home for my web projects, technical interests, and the work I’ve done while studying Informatics.</p><a class="text-link" href="https://github.com/ahmadrifai2413-del/Web-Portofolio" target="_blank" rel="noopener">View source ↗</a></article>
+    <div class="paper">
+      <section class="archive" id="portfolio" aria-labelledby="archive-title">
+        <div class="wrap">
+          <h2 class="section-title" id="archive-title">Portofolio</h2>
+          <nav class="archive-nav" aria-label="Collections"><a href="#projects">Projects <small>07</small></a><a href="#certificates">Certificates <small>02</small></a></nav>
+          <div class="collection" id="projects">
+            <h3 class="sr">Projects</h3>
+            <div class="project-grid">
+              <article><a class="project-image" href="./fathidecor.png" target="_blank" rel="noopener"><img src="./assets/fathi-decoration.webp" alt="Open the full Fathi Decoration website preview" loading="lazy" width="900" height="400"></a><div class="work-meta">Design &amp; development <span>2026</span></div><h4>Fathi Decoration</h4><p>A website for exploring event backdrops, decoration services, and rental options.</p><a class="text-link" href="./fathidecor.png" target="_blank" rel="noopener">Open project preview ↗</a></article>
+              <article><img class="project-image" src="./assets/web-guru.webp" alt="Web Guru school administration interface" loading="lazy" width="900" height="400"><div class="work-meta">Web development <span>2026</span></div><h4>Web Guru</h4><p>A school information system with separate workspaces for teachers and students. Currently in development.</p></article>
+              <article><img class="project-image" src="./assets/web-portfolio.webp" alt="Ahmad Rifai’s portfolio home page with its interactive identity card" loading="lazy" width="1080" height="540"><div class="work-meta">Design &amp; development <span>2026</span></div><h4>Portofolio pribadi</h4><p>A home for my web projects, technical interests, and the work I’ve done while studying Informatics.</p><a class="text-link" href="https://github.com/ahmadrifai2413-del/Web-Portofolio" target="_blank" rel="noopener">View source ↗</a></article>
+              <article>
+                <img class="project-image" src="./assets/project-restorepix.webp" alt="RestorePix photo restoration studio home page" loading="lazy" width="900" height="450">
+                <div class="work-meta">Image processing <span>2026</span></div>
+                <h4>RestorePix</h4>
+                <p>A web photo editor built with OpenCV. Adjust lighting, reduce noise, and repair scratches by painting over damaged areas.</p>
+                <div class="repo-links"><a class="text-link" href="https://restore-pix.vercel.app" target="_blank" rel="noopener">Open app ↗</a><a class="text-link" href="https://github.com/ahmadrifai2413-del/RestorePix" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </article>
+              <article>
+                <img class="project-image" src="./assets/project-serpenta.webp" alt="Serpenta species guide with its snake catalogue" loading="lazy" width="900" height="450">
+                <div class="work-meta">Web development <span>2026</span></div>
+                <h4>Serpenta</h4>
+                <p>A snake species guide for comparing species and exploring their habitats.</p>
+                <div class="repo-links"><a class="text-link" href="https://web-identifikasiular.vercel.app" target="_blank" rel="noopener">Open app ↗</a><a class="text-link" href="https://github.com/ahmadrifai2413-del/WebIdentifikasiular" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </article>
+              <article>
+                <img class="project-image" src="./assets/project-lotnox.webp" alt="Lotnox home page introducing the H100 GPU rental bill simulator" loading="lazy" width="900" height="450">
+                <div class="work-meta">Web3 · Solana <span>2026</span></div>
+                <h4>Lotnox</h4>
+                <p>A Web3 simulator for H100 GPU rental costs. Explore how a price change affects your bill and how much an index hedge could offset.</p>
+                <div class="repo-links"><a class="text-link" href="https://lotnox.vercel.app/" target="_blank" rel="noopener">Open app ↗</a><a class="text-link" href="https://github.com/ahmadrifai2413-del/Lotnox" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </article>
+              <article>
+                <img class="project-image" src="./assets/project-library.webp" alt="Login form for the library administration dashboard" loading="lazy" width="900" height="450">
+                <div class="work-meta">Web development <span>2026</span></div>
+                <h4>Library administration</h4>
+                <p>A PHP and CodeIgniter 4 dashboard for managing books, library members, categories, and shelf locations.</p>
+                <div class="repo-links"><a class="text-link" href="https://github.com/ahmadrifai2413-del/latihan_ci4" target="_blank" rel="noopener">GitHub ↗</a></div>
+              </article>
+            </div>
+          </div>
+          <div class="collection" id="certificates">
+            <h3 class="sr">Certificates</h3>
+            <article class="certificate">
+              <a href="./hp-life-ai-untuk-pemula.pdf" target="_blank" rel="noopener"><img src="./assets/hp-life-ai.webp" width="1050" height="743" loading="lazy" alt="Open Ahmad Rifai’s HP LIFE certificate of completion"></a>
+              <div><div class="work-meta">HP LIFE · 2026</div><h4 lang="id">Kecerdasan Buatan (AI) untuk Pemula</h4><p>AI fundamentals, business applications, and ethics.</p><a class="text-link" href="./hp-life-ai-untuk-pemula.pdf" target="_blank" rel="noopener">Open certificate (PDF) ↗</a></div>
+            </article>
+            <article class="certificate"><a href="./Sertifikat_toefl.pdf" target="_blank" rel="noopener"><img src="./assets/english-certificate.webp" width="451" height="595" loading="lazy" alt="Open Ahmad Rifai’s English proficiency certificate"></a><div><div class="work-meta">English proficiency · July 2025</div><h4>Golden English<br>Proficiency Test</h4><p>GE-EPT / TOEFL prediction · Score 440</p><p>Issued 10 July 2025 · Valid through 10 July 2026</p><a class="text-link" href="./Sertifikat_toefl.pdf" target="_blank" rel="noopener">Open certificate (PDF) ↗</a></div></article>
           </div>
         </div>
-        <div class="collection" id="certificates">
-          <h3 class="sr">Certificates</h3>
-          <article class="certificate"><a href="./Sertifikat_toefl.pdf" target="_blank" rel="noopener"><img src="./assets/english-certificate.webp" width="451" height="595" loading="lazy" alt="Open Ahmad Rifai’s English proficiency certificate"></a><div><div class="work-meta">English proficiency · July 2025</div><h4>Golden English<br>Proficiency Test</h4><p>GE-EPT / TOEFL prediction · Score 440</p><p>Issued 10 July 2025 · Valid through 10 July 2026</p><a class="text-link" href="./Sertifikat_toefl.pdf" target="_blank" rel="noopener">Open certificate (PDF) ↗</a></div></article>
+      </section>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-layout wrap">
+          <div class="contact-copy reveal"><p class="label">Contact</p><h2 id="contact-title">Get in<br><em>touch.</em></h2><p>Have a project in mind or a question about my work? I’d like to hear from you.</p><a class="email" href="mailto:ahmadrifai2413@gmail.com">ahmadrifai2413@gmail.com ↗</a><div class="socials"><a href="https://github.com/ahmadrifai2413-del">GitHub ↗</a><a href="https://linkedin.com/in/ahmadrifai">LinkedIn ↗</a></div></div>
+          <form action="https://formspree.io/f/xpqglqwd" method="post">
+            <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
+            <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required>
+            <label for="message">Your message</label><textarea id="message" name="message" rows="4" required></textarea>
+            <button class="button" type="submit">Send message <span aria-hidden="true">↗</span></button><p id="contact-status" role="status"></p>
+          </form>
         </div>
-      </div>
-    </section>
-    <section class="contact paper" id="contact" aria-labelledby="contact-title">
-      <div class="contact-layout wrap">
-        <div class="contact-copy reveal"><p class="label">Contact</p><h2 id="contact-title">Get in<br><em>touch.</em></h2><p>Have a project in mind or a question about my work? I’d like to hear from you.</p><a class="email" href="mailto:ahmadrifai2413@gmail.com">ahmadrifai2413@gmail.com ↗</a><div class="socials"><a href="https://github.com/ahmadrifai2413-del">GitHub ↗</a><a href="https://linkedin.com/in/ahmadrifai">LinkedIn ↗</a></div></div>
-        <form action="https://formspree.io/f/xpqglqwd" method="post">
-          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
-          <label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required>
-          <label for="message">Your message</label><textarea id="message" name="message" rows="4" required></textarea>
-          <button class="button" type="submit">Send message <span aria-hidden="true">↗</span></button><p id="contact-status" role="status"></p>
-        </form>
-      </div>
-      <footer class="wrap"><span>© 2026 Ahmad Rifai</span><a href="#home">Back to top ↑</a></footer>
-    </section>
+        <footer class="wrap"><span>© 2026 Ahmad Rifai</span><a href="#home">Back to top ↑</a></footer>
+      </section>
+    </div>
   </main>
 </body>
 </html>

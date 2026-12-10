@@ -45,7 +45,7 @@ export function flatRenderer(canvas, model, rig, camera) {
     const sign=back ? -1 : 1;
     const [tl,tr,bl,br]=[local(-sign*.5,-hardware),local(sign*.5,-hardware),
       local(-sign*.5,-hardware-cardHeight),local(sign*.5,-hardware-cardHeight)];
-    line([tl,tr,br,bl,tl],'#777d70',Math.max(2,scale*.025));
+    line([tl,tr,br,bl,tl],'#78bddd',Math.max(2,scale*.025));
     const face=back ? model.back : model.front;
     // Two triangles retain the perspective of the far edge as the card turns.
     function triangle(p,x,y,invert) {
@@ -69,8 +69,8 @@ export function flatRenderer(canvas, model, rig, camera) {
       } else continue;
       const stroke = points.map(p => screen(p.applyMatrix4(fitting.matrixWorld)));
       ctx.lineCap='round';
-      line(stroke,'#555c53',Math.max(1.6,scale*.031));
-      line(stroke,'#c9cdbf',Math.max(1,scale*.016));
+      line(stroke,'#545a61',Math.max(1.6,scale*.031));
+      line(stroke,'#d6dbe1',Math.max(1,scale*.016));
     }
   }
   return {
