@@ -190,6 +190,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .project-image { width:100%; aspect-ratio:2 / 1; height:auto; object-fit:cover; object-position:center top; overflow:hidden; display:block; background:#e3e5e4; border-radius:4px }
 .project-image img { width:100%; height:100%; object-fit:cover; transition: transform .4s }
 .project-image:hover img { transform:scale(1.035) }
+.aervia-preview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3%; padding:4% 4% 0; background:linear-gradient(130deg,#153f65,#4e9abc) }
+.aervia-preview img { height:auto; border-radius:8% / 4%; box-shadow:0 4px 14px #0c2b5059 }
+.aervia-preview img:nth-child(odd) { margin-top:15% }
 .work-meta { color:#555e52; margin:20px 0 9px; display:flex; justify-content:space-between; gap:10px }
 .collection h4 { font-size:clamp(1.4rem,2.1vw,2.15rem); letter-spacing:-.05em }
 .collection p,.contact-copy > p:not(.label) { color:#4c554d; line-height:1.65; margin:9px 0 }
